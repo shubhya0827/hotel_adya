@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Adya & Restaurant - Luxury Hotel Gallery</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+    <style>
+        :root {
+            --gold: #d4af37;
+            --gold-dark: #b8942f;
+            --red: #ff6b35;
+            --green: #22c55e;
+            --dark: #1a1a1a;
+            --light-bg: #f8fafc;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.7;
+            color: #2d3748;
+            overflow-x: hidden;
+            background: var(--light-bg);
+        }
+
+        
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            padding: 1rem 0;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        nav.scrolled {
+            padding: 0.5rem 0;
+            background: rgba(255, 255, 255, 0.98);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--gold), #f4d03f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 3rem;
+        }
+
+        .nav-links a {
+            color: #4a5568;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            bottom: -8px;
+            left: 50%;
+            background: linear-gradient(90deg, var(--gold), var(--red));
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .nav-links a:hover::before {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+            transform: translateY(-2px);
+        }
+
+        .nav-links a.active {
+            color: var(--gold);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .hamburger span {
+            width: 30px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--gold), var(--red));
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+
+        
+        .hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            overflow: hidden;
+            background: linear-gradient(135deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.3) 50%, rgba(212,175,55,0.2) 100%), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><defs><radialGradient id="a" cx="50%" cy="50%"><stop offset="0%" stop-color="%23d4af37" stop-opacity="0.4"/><stop offset="100%" stop-color="%23ff6b35" stop-opacity="0.2"/></radialGradient></defs><rect width="1200" height="800" fill="url(%23a)"/><circle cx="200" cy="200" r="120" fill="%23d4af37" opacity="0.3"/><circle cx="1000" cy="600" r="100" fill="%23ff6b35" opacity="0.2"/></svg>');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            padding: 0 2rem;
+            z-index: 2;
+        }
+
+        .hero-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(4rem, 10vw, 7rem);
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+        }
+
+        .hero-content p {
+            font-size: 1.8rem;
+            margin-bottom: 3rem;
+            opacity: 0.95;
+        }
+
+       
+        .gallery-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 6rem 2rem;
+            background: white;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            text-align: center;
+            background: linear-gradient(135deg, var(--gold), var(--red));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 4rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--gold), var(--red));
+            border-radius: 2px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            height: 300px;
+            cursor: pointer;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 40px 100px rgba(0,0,0,0.25);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent 0%, rgba(0,0,0,0.9) 100%);
+            color: white;
+            padding: 2rem 1.5rem 1.5rem;
+            transform: translateY(100%);
+            transition: transform 0.4s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        .gallery-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .gallery-subtitle {
+            opacity: 0.9;
+            font-size: 1rem;
+        }
+
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 6rem;
+        }
+
+        .category-card {
+            background: white;
+            padding: 3rem 2rem;
+            border-radius: 25px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--gold), var(--red));
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 80px rgba(0,0,0,0.15);
+        }
+
+        .category-icon {
+            font-size: 3.5rem;
+            background: linear-gradient(135deg, var(--gold), var(--red));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1.5rem;
+        }
+
+        .category-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 2000;
+            backdrop-filter: blur(10px);
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 25px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 50px 150px rgba(0,0,0,0.4);
+        }
+
+        .modal-image {
+            width: 100%;
+            height: 60vh;
+            object-fit: cover;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: rgba(0,0,0,0.5);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 90px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 90px);
+                background: rgba(255,255,255,0.98);
+                flex-direction: column;
+                justify-content: flex-start;
+                align-items: center;
+                padding-top: 3rem;
+                transition: left 0.4s ease;
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+                gap: 1.5rem;
+            }
+
+            .categories {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">Hotel Adya & Restaurant</a>
+            <ul class="nav-links">
+               <li><a href="./sd.html">Home</a></li>
+                <li><a href="#" class="active">Gallery</a></li>
+               
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    
+    <section class="hero">
+        <div class="hero-content">
+            <h1 data-aos="fade-up">Luxury Gallery</h1>
+            <p data-aos="fade-up" data-aos-delay="200">Discover the elegance of La Bella Vista through our stunning visual collection</p>
+        </div>
+    </section>
+
+    
+    <section class="gallery-container">
+        <h2 class="section-title" data-aos="fade-up">Our Luxury Collection</h2>
+        
+        <div class="gallery-grid">
+            
+            <div class="gallery-item" data-aos="zoom-in" data-aos-delay="100" onclick="openModal(0)">
+                <img src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/e2387cb69fe5c3ac4e1c20364f382abc72cb4118.jpg" alt="Grand Lobby">
+                <div class="gallery-overlay">
+                    <div class="gallery-title">Grand Lobby</div>
+                    <div class="gallery-subtitle">Elegance awaits</div>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-aos="zoom-in" data-aos-delay="200" onclick="openModal(1)">
+                <img src="./img/maj.webp" alt="">
+                <div class="gallery-overlay">
+                    <div class="gallery-title">Majestic Atrium</div>
+                    <div class="gallery-subtitle">Timeless luxury</div>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-aos="zoom-in" data-aos-delay="300" onclick="openModal(2)">
+                <img src="./img/gs.jpg" alt="">
+                <div class="gallery-overlay">
+                    <div class="gallery-title">Golden Chandelier</div>
+                    <div class="gallery-subtitle">Sophisticated design</div>
+                </div>
+            </div>
+
+            
+            <div class="gallery-item" data-aos="zoom-in" data-aos-delay="400" onclick="openModal(3)">
+                <img src="./img/pool.jpg" alt="">
+                <div class="gallery-overlay">
+                    <div class="gallery-title">Infinity Pool</div>
+                    <div class="gallery-subtitle">Oceanfront paradise</div>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-aos="zoom-in" data-aos-delay="500" onclick="openModal(4)">
+               <img src="./img/sp.jpg" alt="">
+               <div class="gallery-overlay">
+                   <div class="gallery-title">Sunset Pool</div>
+                   <div class="gallery-subtitle">Breathtaking views</div>
+                </div>
+            </div>
+            
+            
+            <div class="gallery-item" data-aos="zoom-in" data-aos-delay="600" onclick="openModal(5)">
+                <img src="./img/Presidential Suite.webp" alt="">
+                <div class="gallery-overlay">
+                    <div class="gallery-title">Presidential Suite</div>
+                    <div class="gallery-subtitle">Ultimate luxury</div>
+                </div>
+            </div>
+            
+            <div class="gallery-item" data-aos="zoom-in" data-aos-delay="700" onclick="openModal(6)">
+                <img src="./img/op.jpg" alt="">
+                <div class="gallery-overlay">
+                    <div class="gallery-title">Ocean View Suite</div>
+                    <div class="gallery-subtitle">Spacious elegance</div>
+                </div>
+            </div>
+            
+            
+            <div class="gallery-item" data-aos="zoom-in" data-aos-delay="800" onclick="openModal(7)">
+                <img src="./img/dianning.avif" alt="">
+                <div class="gallery-overlay">
+                    <div class="gallery-title">Gourmet Dining</div>
+                    <div class="gallery-subtitle">Culinary excellence</div>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-aos="zoom-in" data-aos-delay="900" onclick="openModal(8)">
+               <img src="./img/fr.png" alt="">
+                <div class="gallery-overlay">
+                    <div class="gallery-title">Fine Restaurant</div>
+                    <div class="gallery-subtitle">Michelin-star worthy</div>
+                </div>
+            </div>
+
+            
+            <div class="gallery-item" data-aos="zoom-in" data-aos-delay="1000" onclick="openModal(9)">
+               <img src="./img/spa.webp" alt="">
+                <div class="gallery-overlay">
+                    <div class="gallery-title">Spa Sanctuary</div>
+                    <div class="gallery-subtitle">Relaxation haven</div>
+                </div>
+            </div>
+
+            
+            <div class="gallery-item" data-aos="zoom-in" data-aos-delay="1100" onclick="openModal(10)">
+                <img src="./img/night.avif" alt="">
+                <div class="gallery-overlay">
+                    <div class="gallery-title">Night Exterior</div>
+                    <div class="gallery-subtitle">Architectural beauty</div>
+                </div>
+            </div>
+
+            
+            <div class="gallery-item" data-aos="zoom-in" data-aos-delay="1200" onclick="openModal(11)">
+                <img src="./img/roof.png" alt="">
+                <div class="gallery-overlay">
+                    <div class="gallery-title">Rooftop Lounge</div>
+                    <div class="gallery-subtitle">Skyline cocktails</div>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-aos="zoom-in" data-aos-delay="1300" onclick="openModal(12)">
+                <img src="./img/fitness.jpg" alt="">
+                <div class="gallery-overlay">
+                    <div class="gallery-title">Fitness Center</div>
+                    <div class="gallery-subtitle">Wellness facilities</div>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-aos="zoom-in" data-aos-delay="1400" onclick="openModal(13)">
+                <img src="./img/bath.jpeg" alt="">
+                <div class="gallery-overlay">
+                    <div class="gallery-title">Luxury Bathroom</div>
+                    <div class="gallery-subtitle">Spa-like retreat</div>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-aos="zoom-in" data-aos-delay="1500" onclick="openModal(14)">
+                <img src="./img/wedding.webp" alt="">
+                <div class="gallery-overlay">
+                    <div class="gallery-title">Wedding Venue</div>
+                    <div class="gallery-subtitle">Dream celebrations</div>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="categories">
+            <div class="category-card" data-aos="fade-up">
+                <div class="category-icon"><i class="fas fa-building"></i></div>
+                <div class="category-title">Accommodations</div>
+                <p>World-class rooms and suites with breathtaking views</p>
+            </div>
+            <div class="category-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="category-icon"><i class="fas fa-utensils"></i></div>
+                <div class="category-title">Dining</div>
+                <p>Award-winning restaurants and bars</p>
+            </div>
+            <div class="category-card" data-aos="fade-up" data-aos-delay="400">
+                <div class="category-icon"><i class="fas fa-spa"></i></div>
+                <div class="category-title">Wellness</div>
+                <p>Spa, fitness, and relaxation facilities</p>
+            </div>
+            <div class="category-card" data-aos="fade-up" data-aos-delay="600">
+                <div class="category-icon"><i class="fas fa-swimming-pool"></i></div>
+                <div class="category-title">Pools</div>
+                <p>Infinity pools and private beach access</p>
+            </div>
+        </div>
+    </section>
+
+    
+    <div id="imageModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <img id="modalImage" class="modal-image" alt="Full size image">
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script>
+        
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+
+        
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+        
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+       
+        const galleryImages = document.querySelectorAll('.gallery-item img');
+        let currentImageIndex = 0;
+
+        function openModal(index) {
+            const modal = document.getElementById('imageModal');
+            const modalImage = document.getElementById('modalImage');
+            
+            currentImageIndex = index;
+            modalImage.src = galleryImages[index].src;
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('imageModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        
+        document.getElementById('imageModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        
+        document.addEventListener('keydown', function(e) {
+            const modal = document.getElementById('imageModal');
+            if (modal.classList.contains('active')) {
+                if (e.key === 'Escape') {
+                    closeModal();
+                } else if (e.key === 'ArrowLeft') {
+                    
+                } else if (e.key === 'ArrowRight') {
+                    
+                }
+            }
+        });
+
+        
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

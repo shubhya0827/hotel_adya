@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Adya & Restaurant - Booking & Reservations</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+    <style>
+        :root {
+            --gold: #d4af37;
+            --gold-dark: #b8942f;
+            --red: #ff6b35;
+            --green: #22c55e;
+            --dark: #1a1a1a;
+            --light-bg: #f8fafc;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.7;
+            color: #2d3748;
+            overflow-x: hidden;
+            background: var(--light-bg);
+        }
+
+        
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            padding: 1rem 0;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        nav.scrolled {
+            padding: 0.5rem 0;
+            background: rgba(255, 255, 255, 0.98);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--gold), #f4d03f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 3rem;
+        }
+
+        .nav-links a {
+            color: #4a5568;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            bottom: -8px;
+            left: 50%;
+            background: linear-gradient(90deg, var(--gold), var(--red));
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .nav-links a:hover::before {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+            transform: translateY(-2px);
+        }
+
+        .nav-links a.active {
+            color: var(--gold);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .hamburger span {
+            width: 30px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--gold), var(--red));
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+
+        
+        .hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            overflow: hidden;
+            background: linear-gradient(135deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.3) 50%, rgba(34,197,94,0.2) 100%), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><defs><radialGradient id="a" cx="50%" cy="50%"><stop offset="0%" stop-color="%23d4af37" stop-opacity="0.3"/><stop offset="100%" stop-color="%23ff6b35" stop-opacity="0.1"/></radialGradient></defs><rect width="1200" height="800" fill="url(%23a)"/><circle cx="200" cy="200" r="100" fill="%23d4af37" opacity="0.2"/><circle cx="1000" cy="600" r="80" fill="%23ff6b35" opacity="0.15"/></svg>');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 0 2rem;
+            z-index: 2;
+        }
+
+        .hero-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3.5rem, 8vw, 6.5rem);
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+        }
+
+        .hero-content p {
+            font-size: 1.6rem;
+            margin-bottom: 3rem;
+            opacity: 0.95;
+        }
+
+        
+        .tabs-nav {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 4rem 0;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 1rem 2.5rem;
+            background: white;
+            color: #4a5568;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, var(--gold), #f4d03f);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 20px 50px rgba(212,175,55,0.4);
+        }
+
+        
+        .booking-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .booking-form {
+            background: white;
+            padding: 4rem;
+            border-radius: 30px;
+            box-shadow: 0 30px 100px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 1.2rem 1.5rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 15px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 4px rgba(212,175,55,0.1);
+        }
+
+        .time-slots {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .time-slot {
+            padding: 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .time-slot:hover:not(.booked):not(.selected) {
+            border-color: var(--gold);
+            transform: translateY(-2px);
+        }
+
+        .time-slot.selected {
+            background: linear-gradient(135deg, var(--gold), #f4d03f);
+            color: white;
+            border-color: var(--gold);
+        }
+
+        .time-slot.booked {
+            background: #fee2e2;
+            color: #dc2626;
+            border-color: #f87171;
+            cursor: not-allowed;
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, var(--gold), #f4d03f);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 50px rgba(212,175,55,0.4);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        
+        .confirmation-table {
+            background: white;
+            padding: 4rem;
+            border-radius: 30px;
+            box-shadow: 0 30px 100px rgba(0,0,0,0.1);
+            overflow-x: auto;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 2rem;
+        }
+
+        th, td {
+            padding: 1.5rem;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        th {
+            background: linear-gradient(135deg, var(--gold), #f4d03f);
+            color: white;
+            font-weight: 600;
+            position: sticky;
+            top: 0;
+        }
+
+        tr:hover {
+            background: #f8fafc;
+        }
+
+        .status-confirmed {
+            color: var(--green);
+            font-weight: 600;
+        }
+
+        .status-cancelled {
+            color: #dc2626;
+            font-weight: 600;
+        }
+
+        .cancel-btn {
+            padding: 0.5rem 1rem;
+            background: #ef4444;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .cancel-btn:hover {
+            background: #dc2626;
+            transform: translateY(-1px);
+        }
+
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 2000;
+            backdrop-filter: blur(10px);
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 4rem;
+            border-radius: 30px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 50px 150px rgba(0,0,0,0.3);
+        }
+
+        .modal-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 90px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 90px);
+                background: rgba(255,255,255,0.98);
+                flex-direction: column;
+                justify-content: flex-start;
+                align-items: center;
+                padding-top: 3rem;
+                transition: left 0.4s ease;
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .tabs-nav {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .booking-form,
+            .confirmation-table {
+                padding: 2rem 1.5rem;
+            }
+
+            th, td {
+                padding: 1rem 0.5rem;
+                font-size: 0.9rem;
+            }
+        }
+
+        .no-bookings {
+            text-align: center;
+            padding: 4rem;
+            color: #64748b;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo" onclick="switchTab('booking')">Hotel Adya & Restaurant</a>
+            <ul class="nav-links">
+                <li><a href="./sd.html">Home</a></li>
+                <li><a href="#" onclick="switchTab('booking')" class="active">Book Table</a></li>
+                <li><a href="#" onclick="switchTab('confirmation')">My Bookings</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Reserve Your Table</h1>
+            <p>Book your perfect dining experience at Hotel Adya & Restaurant</p>
+        </div>
+    </section>
+
+    
+    <div class="tabs-nav">
+        <button class="tab-btn active" onclick="switchTab('booking')">New Booking</button>
+        <button class="tab-btn" onclick="switchTab('confirmation')">My Reservations</button>
+    </div>
+
+    
+    <div id="booking-tab" class="booking-container">
+        <div class="form-grid">
+            <div class="booking-form">
+                <form id="bookingForm">
+                    <div class="form-group">
+                        <label><i class="fas fa-calendar"></i> Date</label>
+                        <input type="date" id="bookingDate" required min="">
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-clock"></i> Time</label>
+                        <div class="time-slots" id="timeSlots"></div>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-users"></i> Guests</label>
+                        <select id="guests" required>
+                            <option value="">Select number</option>
+                            <option value="1">1 Guest</option>
+                            <option value="2">2 Guests</option>
+                            <option value="3">3 Guests</option>
+                            <option value="4">4 Guests</option>
+                            <option value="5">5 Guests</option>
+                            <option value="6+">6+ Guests</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-user"></i> Full Name</label>
+                        <input type="text" id="fullName" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-envelope"></i> Email</label>
+                        <input type="email" id="email" placeholder="john@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-phone"></i> Phone</label>
+                        <input type="tel" id="phone" placeholder="+1 (555) 123-4567" required>
+                    </div>
+                    <button type="submit" class="btn-primary" id="submitBtn" disabled>
+                        <i class="fas fa-check"></i> Confirm Booking
+                    </button>
+                </form>
+            </div>
+            <div class="booking-form">
+                <h3 style="font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--gold); margin-bottom: 2rem;">
+                    <i class="fas fa-info-circle"></i> Booking Info
+                </h3>
+                <div id="bookingSummary" style="background: #f8fafc; padding: 2rem; border-radius: 20px;">
+                    <p style="color: #64748b; margin-bottom: 1rem;">Select date, time, and number of guests to see availability.</p>
+                    <div id="selectedDetails" style="display: none;">
+                        <h4 style="color: var(--dark); margin-bottom: 1rem;">Your Selection:</h4>
+                        <div id="summaryContent"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    <div id="confirmation-tab" class="booking-container" style="display: none;">
+        <div class="confirmation-table">
+            <h2 style="font-family: 'Playfair Display', serif; text-align: center; font-size: 3rem; background: linear-gradient(135deg, var(--gold), var(--red)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 2rem;">
+                Your Reservations
+            </h2>
+            <div class="table-container">
+                <table id="bookingsTable">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Guests</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bookingsTableBody">
+                        <tr>
+                            <td colspan="8" class="no-bookings">No bookings yet. Make your first reservation!</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    
+    <div id="confirmModal" class="modal">
+        <div class="modal-content">
+            <h3><i class="fas fa-check-circle" style="color: var(--green);"></i> Booking Confirmed!</h3>
+            <p id="modalMessage" style="font-size: 1.2rem; margin: 2rem 0; color: var(--dark);"></p>
+            <button onclick="closeModal()" class="btn-primary" style="width: auto; padding: 1rem 3rem;">
+                <i class="fas fa-calendar-check"></i> View My Bookings
+            </button>
+        </div>
+    </div>
+
+    
+    <div id="cancelModal" class="modal">
+        <div class="modal-content">
+            <h3><i class="fas fa-exclamation-triangle" style="color: #f59e0b;"></i> Confirm Cancellation</h3>
+            <p id="cancelMessage" style="font-size: 1.1rem; margin: 2rem 0; color: var(--dark);"></p>
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <button id="confirmCancel" class="btn-primary" style="background: #ef4444; width: auto; padding: 1rem 2rem;">
+                    <i class="fas fa-times"></i> Yes, Cancel
+                </button>
+                <button onclick="closeCancelModal()" class="btn-primary" style="background: transparent; border: 2px solid var(--gold); color: var(--gold); width: auto; padding: 1rem 2rem;">
+                    <i class="fas fa-times-circle"></i> Keep Booking
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script>
+        
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+
+        
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+        
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        
+        const timeSlots = [
+            '11:00 AM', '11:30 AM', '12:00 PM', '12:30 PM',
+            '1:00 PM', '1:30 PM', '2:00 PM', '2:30 PM',
+            '3:00 PM', '3:30 PM', '4:00 PM', '4:30 PM',
+            '5:00 PM', '5:30 PM', '6:00 PM', '6:30 PM',
+            '7:00 PM', '7:30 PM', '8:00 PM', '8:30 PM'
+        ];
+
+        let bookings = JSON.parse(localStorage.getItem('laBellaBookings')) || {};
+        let selectedTimeSlot = null;
+
+        
+        function switchTab(tab) {
+            
+            document.querySelectorAll('.nav-links a').forEach(link => link.classList.remove('active'));
+            document.querySelector(`[onclick="switchTab('${tab}')"]`).classList.add('active');
+            
+            
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            
+            document.getElementById('booking-tab').style.display = tab === 'booking' ? 'block' : 'none';
+            document.getElementById('confirmation-tab').style.display = tab === 'confirmation' ? 'block' : 'none';
+            
+            if (tab === 'confirmation') {
+                renderBookingsTable();
+            }
+            
+            navLinks.classList.remove('active');
+            hamburger.classList.remove('active');
+        }
+
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            const today = new Date();
+            const tomorrow = new Date(today);
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            
+            document.getElementById('bookingDate').min = tomorrow.toISOString().split('T')[0];
+            
+            updateTimeSlots();
+        });
+
+        
+        document.getElementById('bookingDate').addEventListener('change', function() {
+            updateTimeSlots();
+            updateSummary();
+        });
+
+        document.getElementById('guests').addEventListener('change', updateSummary);
+        document.getElementById('fullName').addEventListener('input', updateSummary);
+        document.getElementById('email').addEventListener('input', updateSummary);
+        document.getElementById('phone').addEventListener('input', updateSummary);
+
+        function updateTimeSlots() {
+            const date = document.getElementById('bookingDate').value;
+            const timeSlotsContainer = document.getElementById('timeSlots');
+            
+            if (!date) {
+                timeSlotsContainer.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: #64748b;">Please select a date first</p>';
+                return;
+            }
+
+            timeSlotsContainer.innerHTML = '';
+            const dateBookings = bookings[date] || [];
+
+            timeSlots.forEach(slot => {
+                const slotEl = document.createElement('div');
+                slotEl.className = 'time-slot';
+                slotEl.textContent = slot;
+
+                if (dateBookings.some(booking => booking.time === slot)) {
+                    slotEl.classList.add('booked');
+                    slotEl.title = 'Already booked';
+                } else {
+                    slotEl.addEventListener('click', () => selectTimeSlot(slotEl));
+                }
+
+                timeSlotsContainer.appendChild(slotEl);
+            });
+
+            selectedTimeSlot = null;
+            document.getElementById('submitBtn').disabled = true;
+            updateSummary();
+        }
+
+        function selectTimeSlot(slotEl) {
+            document.querySelectorAll('.time-slot').forEach(el => el.classList.remove('selected'));
+            slotEl.classList.add('selected');
+            selectedTimeSlot = slotEl.textContent;
+            updateSummary();
+        }
+
+        function updateSummary() {
+            const date = document.getElementById('bookingDate').value;
+            const guests = document.getElementById('guests').value;
+            const name = document.getElementById('fullName').value;
+            const summaryDiv = document.getElementById('selectedDetails');
+            const summaryContent = document.getElementById('summaryContent');
+            const submitBtn = document.getElementById('submitBtn');
+
+            if (date && selectedTimeSlot && guests && name) {
+                summaryDiv.style.display = 'block';
+                summaryContent.innerHTML = `
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                        <span><i class="fas fa-calendar"></i> ${new Date(date).toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                        <span><i class="fas fa-clock"></i> ${selectedTimeSlot}</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between;">
+                        <span><i class="fas fa-users"></i> ${guests}</span>
+                    </div>
+                `;
+                submitBtn.disabled = false;
+            } else {
+                summaryDiv.style.display = 'none';
+                submitBtn.disabled = true;
+            }
+        }
+
+        
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const bookingData = {
+                id: Date.now(),
+                date: document.getElementById('bookingDate').value,
+                time: selectedTimeSlot,
+                guests: document.getElementById('guests').value,
+                name: document.getElementById('fullName').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                status: 'confirmed',
+                createdAt: new Date().toISOString()
+            };
+
+            const date = bookingData.date;
+            if (!bookings[date]) bookings[date] = [];
+            bookings[date].push(bookingData);
+            
+            localStorage.setItem('laBellaBookings', JSON.stringify(bookings));
+            
+            showConfirmationModal(bookingData);
+            this.reset();
+            selectedTimeSlot = null;
+            updateTimeSlots();
+        });
+
+        function showConfirmationModal(booking) {
+            document.getElementById('modalMessage').textContent = 
+                `Your table for ${booking.guests} on ${new Date(booking.date).toLocaleDateString('en-US', { 
+                    weekday: 'long', 
+                    year: 'numeric', 
+                    month: 'long', 
+                    day: 'numeric' 
+                })} at ${booking.time} has been reserved!`;
+            document.getElementById('confirmModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('confirmModal').classList.remove('active');
+            switchTab('confirmation');
+        }
+
+        
+        function renderBookingsTable() {
+            const tbody = document.getElementById('bookingsTableBody');
+            const allBookings = Object.values(bookings).flat();
+
+            if (allBookings.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="8" class="no-bookings">No bookings yet. Make your first reservation!</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = allBookings.map(booking => `
+                <tr>
+                    <td>${new Date(booking.date).toLocaleDateString('en-US', { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' })}</td>
+                    <td>${booking.time}</td>
+                    <td>${booking.guests}</td>
+                    <td>${booking.name}</td>
+                    <td>${booking.email}</td>
+                    <td>${booking.phone}</td>
+                    <td><span class="status-${booking.status}">${booking.status.toUpperCase()}</span></td>
+                    <td>
+                        ${booking.status === 'confirmed' ? 
+                            `<button class="cancel-btn" onclick="cancelBooking(${booking.id})">
+                                <i class="fas fa-times"></i> Cancel
+                            </button>` : 
+                            'Cancelled'
+                        }
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function cancelBooking(bookingId) {
+            const allBookings = Object.values(bookings).flat();
+            const booking = allBookings.find(b => b.id === bookingId);
+            if (!booking) return;
+
+            document.getElementById('cancelMessage').textContent = 
+                `Are you sure you want to cancel your reservation for ${booking.guests} guests on ${new Date(booking.date).toLocaleDateString()} at ${booking.time}?`;
+            document.getElementById('cancelModal').classList.add('active');
+            
+            document.getElementById('confirmCancel').onclick = function() {
+                
+                booking.status = 'cancelled';
+                localStorage.setItem('laBellaBookings', JSON.stringify(bookings));
+                renderBookingsTable();
+                closeCancelModal();
+            };
+        }
+
+        function closeCancelModal() {
+            document.getElementById('cancelModal').classList.remove('active');
+        }
+
+        
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

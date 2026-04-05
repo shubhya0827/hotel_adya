@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Adya & Restaurant - Premium Online Food Ordering</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+    <style>
+        :root {
+            --gold: #d4af37;
+            --gold-dark: #b8942f;
+            --red: #ff6b35;
+            --green: #22c55e;
+            --dark: #1a1a1a;
+            --light-bg: #f8fafc;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.7;
+            color: #2d3748;
+            overflow-x: hidden;
+            background: var(--light-bg);
+        }
+
+        
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            padding: 1rem 0;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        nav.scrolled {
+            padding: 0.5rem 0;
+            background: rgba(255, 255, 255, 0.98);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--gold), #f4d03f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 3rem;
+        }
+
+        .nav-links a {
+            color: #4a5568;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            bottom: -8px;
+            left: 50%;
+            background: linear-gradient(90deg, var(--gold), var(--red));
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .nav-links a:hover::before {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+            transform: translateY(-2px);
+        }
+
+        .nav-links a.active {
+            color: var(--gold);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .hamburger span {
+            width: 30px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--gold), var(--red));
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+
+        
+        .hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            overflow: hidden;
+            background: linear-gradient(135deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.3) 50%, rgba(34,197,94,0.2) 100%), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><defs><radialGradient id="a" cx="50%" cy="50%"><stop offset="0%" stop-color="%23d4af37" stop-opacity="0.3"/><stop offset="100%" stop-color="%23ff6b35" stop-opacity="0.1"/></radialGradient></defs><rect width="1200" height="800" fill="url(%23a)"/><circle cx="200" cy="200" r="100" fill="%23d4af37" opacity="0.2"/><circle cx="1000" cy="600" r="80" fill="%23ff6b35" opacity="0.15"/></svg>');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 0 2rem;
+            z-index: 2;
+        }
+
+        .hero-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3.5rem, 8vw, 6.5rem);
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+        }
+
+        .hero-content p {
+            font-size: 1.6rem;
+            margin-bottom: 3rem;
+            opacity: 0.95;
+        }
+
+        
+        .tabs-nav {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 4rem 0;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 1rem 2.5rem;
+            background: white;
+            color: #4a5568;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, var(--gold), #f4d03f);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 20px 50px rgba(212,175,55,0.4);
+        }
+
+        
+        .menu-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .menu-section {
+            background: white;
+            padding: 4rem;
+            border-radius: 30px;
+            box-shadow: 0 30px 100px rgba(0,0,0,0.1);
+            display: none;
+        }
+
+        .menu-section.active {
+            display: block;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .category {
+            margin-bottom: 3rem;
+        }
+
+        .category h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 3px solid var(--gold-dark);
+        }
+
+        .food-item {
+            display: flex;
+            align-items: center;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            background: #f8fafc;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .food-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .food-image {
+            width: 100px;
+            height: 100px;
+            border-radius: 15px;
+            margin-right: 1.5rem;
+            background: linear-gradient(135deg, var(--gold), var(--red));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        .food-details h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .food-price {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--gold);
+            margin-left: auto;
+        }
+
+        .cart-controls {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .qty-btn {
+            width: 40px;
+            height: 40px;
+            border: 2px solid #e2e8f0;
+            background: white;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .qty-btn:hover {
+            border-color: var(--gold);
+            background: var(--gold);
+            color: white;
+        }
+
+        
+        .shopping-cart, .order-history {
+            background: white;
+            padding: 4rem;
+            border-radius: 30px;
+            box-shadow: 0 30px 100px rgba(0,0,0,0.1);
+        }
+
+        .cart-header, .orders-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .cart-total {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--gold);
+            font-family: 'Playfair Display', serif;
+        }
+
+        .cart-item, .order-item {
+            display: flex;
+            align-items: center;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            background: #f8fafc;
+            border-radius: 15px;
+            border-left: 5px solid var(--gold);
+        }
+
+        .status-confirmed { color: var(--green); font-weight: 600; }
+        .status-processing { color: #f59e0b; font-weight: 600; }
+        .status-delivered { color: #3b82f6; font-weight: 600; }
+
+        .checkout-btn {
+            width: 100%;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, var(--gold), #f4d03f);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 2rem;
+        }
+
+        .checkout-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 50px rgba(212,175,55,0.4);
+        }
+
+        
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 90px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 90px);
+                background: rgba(255,255,255,0.98);
+                flex-direction: column;
+                justify-content: flex-start;
+                align-items: center;
+                padding-top: 3rem;
+                transition: left 0.4s ease;
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .menu-section,
+            .shopping-cart,
+            .order-history {
+                padding: 2rem 1.5rem;
+            }
+
+            .food-item {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .food-image {
+                margin-right: 0;
+                margin-bottom: 1rem;
+            }
+
+            .food-price {
+                margin-left: 0;
+                margin-top: 1rem;
+            }
+        }
+
+        .no-items {
+            text-align: center;
+            padding: 4rem;
+            color: #64748b;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo" onclick="switchTab('menu')">Hotel Adya & Restaurant</a>
+            <ul class="nav-links">
+                <li><a href="./sd.html">Home</a></li>
+                <li><a href="#" onclick="switchTab('menu')" class="active">Menu</a></li>
+                <li><a href="#" onclick="switchTab('cart')">My Cart</a></li>
+                <li><a href="#" onclick="switchTab('orders')">View Orders</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Premium Menu</h1>
+            <p>Discover authentic Indian flavors delivered to your door</p>
+        </div>
+    </section>
+
+    
+    <div class="tabs-nav">
+        <button class="tab-btn active" onclick="switchTab('menu')">Food Menu</button>
+        <button class="tab-btn" onclick="switchTab('cart')">Shopping Cart</button>
+        <button class="tab-btn" onclick="switchTab('orders')">View Orders</button>
+    </div>
+
+    
+    <div id="menu-tab" class="menu-container">
+        <div class="menu-grid">
+            <div id="menu-sections">
+                
+            </div>
+            <div class="menu-section active" id="order-summary">
+                <h3 style="font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--gold); margin-bottom: 2rem;">
+                    <i class="fas fa-shopping-basket"></i> Order Summary
+                </h3>
+                <div id="orderSummaryContent" style="background: #f8fafc; padding: 2rem; border-radius: 20px;">
+                    <p style="color: #64748b; margin-bottom: 1rem;">Add items to see your order summary</p>
+                    <div id="itemsSummary"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    <div id="cart-tab" class="menu-container" style="display: none;">
+        <div class="menu-grid">
+            <div class="shopping-cart">
+                <div class="cart-header">
+                    <h2 style="font-family: 'Playfair Display', serif; font-size: 2.5rem; color: var(--dark);">Your Cart</h2>
+                    <div class="cart-total" id="cartTotal">₹0</div>
+                </div>
+                <div id="cartItems">
+                    <div class="no-items">Your cart is empty. Add some delicious items!</div>
+                </div>
+                <button class="checkout-btn" onclick="checkout()" id="checkoutBtn" disabled>
+                    <i class="fas fa-credit-card"></i> Proceed to Checkout
+                </button>
+            </div>
+        </div>
+    </div>
+
+    
+    <div id="orders-tab" class="menu-container" style="display: none;">
+        <div class="menu-grid">
+            <div class="order-history">
+                <div class="orders-header">
+                    <h2 style="font-family: 'Playfair Display', serif; font-size: 2.5rem; color: var(--dark);">Order History</h2>
+                </div>
+                <div id="orderHistory">
+                    <div class="no-items">No orders yet. Place your first order!</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script>
+        
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+
+        
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+        
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        
+        const menuCategories = {
+            appetizers: {
+                title: "Appetizers & Snacks",
+                items: [
+                    { name: "Vegetable Pakora", price: 120, icon: "🥟" },
+                    { name: "Paneer Tikka", price: 250, icon: "🧀" },
+                    { name: "Chicken 65", price: 280, icon: "🍗" },
+                    { name: "Samosa Plate", price: 100, icon: "🥙" },
+                    { name: "Aloo Tikki", price: 110, icon: "🥔" },
+                    { name: "Fish Amritsari", price: 320, icon: "🐟" },
+                    { name: "Onion Bhaji", price: 130, icon: "🧅" }
+                ]
+            },
+            mains: {
+                title: "Main Courses",
+                items: [
+                    { name: "Butter Chicken", price: 380, icon: "🍛" },
+                    { name: "Paneer Butter Masala", price: 320, icon: "🧈" },
+                    { name: "Lamb Rogan Josh", price: 420, icon: "🐑" },
+                    { name: "Dal Makhani", price: 250, icon: "🍲" },
+                    { name: "Palak Paneer", price: 300, icon: "🌿" },
+                    { name: "Chicken Tikka Masala", price: 370, icon: "🍗" },
+                    { name: "Fish Curry", price: 350, icon: "🐟" },
+                    { name: "Chana Masala", price: 240, icon: "🌰" }
+                ]
+            },
+            breads: {
+                title: "Breads & Rice",
+                items: [
+                    { name: "Garlic Naan", price: 80, icon: "🥖" },
+                    { name: "Chicken Biryani", price: 350, icon: "🍚" },
+                    { name: "Veg Biryani", price: 280, icon: "🍛" },
+                    { name: "Jeera Rice", price: 160, icon: "🌾" },
+                    { name: "Butter Naan", price: 70, icon: "🧈" },
+                    { name: "Roti", price: 40, icon: "🥞" },
+                    { name: "Paratha", price: 60, icon: "🥙" }
+                ]
+            },
+            coldDrinks: {
+                title: "Cold Drinks",
+                items: [
+                    { name: "Mango Lassi", price: 100, icon: "🥛" },
+                    { name: "Sweet Lassi", price: 80, icon: "🥛" },
+                    { name: "Rose Lassi", price: 90, icon: "🌹" },
+                    { name: "Aam Panna", price: 70, icon: "🥭" },
+                    { name: "Nimbu Pani", price: 60, icon: "🍋" },
+                    { name: "Thandai", price: 90, icon: "🥛" },
+                    { name: "Soft Drink", price: 50, icon: "🥤" },
+                    { name: "Jal Jeera", price: 55, icon: "🌿" }
+                ]
+            },
+            hotDrinks: {
+                title: "Hot Drinks",
+                items: [
+                    { name: "Masala Chai", price: 40, icon: "☕" },
+                    { name: "Ginger Tea", price: 45, icon: "🌿" },
+                    { name: "Cardamom Tea", price: 50, icon: "🌰" },
+                    { name: "Filter Coffee", price: 60, icon: "☕" },
+                    { name: "Masala Milk", price: 70, icon: "🥛" }
+                ]
+            },
+            desserts: {
+                title: "Desserts & Ice Cream",
+                items: [
+                    { name: "Gulab Jamun", price: 120, icon: "🍮" },
+                    { name: "Kulfi (Mango)", price: 130, icon: "🍨" },
+                    { name: "Kulfi (Pista)", price: 130, icon: "🍨" },
+                    { name: "Rasgulla", price: 110, icon: "🍮" },
+                    { name: "Jalebi", price: 140, icon: "🍬" },
+                    { name: "Barfi", price: 150, icon: "🍫" },
+                    { name: "Ice Cream Falooda", price: 160, icon: "🍦" },
+                    { name: "Kaju Katli", price: 180, icon: "🍬" }
+                ]
+            }
+        };
+
+        let cart = JSON.parse(localStorage.getItem('spiceHavenCart')) || [];
+        let orders = JSON.parse(localStorage.getItem('spiceHavenOrders')) || [];
+
+        
+        function switchTab(tab) {
+            document.querySelectorAll('.nav-links a').forEach(link => link.classList.remove('active'));
+            document.querySelector(`[onclick="switchTab('${tab}')"]`).classList.add('active');
+            
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            document.getElementById('menu-tab').style.display = tab === 'menu' ? 'block' : 'none';
+            document.getElementById('cart-tab').style.display = tab === 'cart' ? 'block' : 'none';
+            document.getElementById('orders-tab').style.display = tab === 'orders' ? 'block' : 'none';
+            
+            if (tab === 'cart') {
+                renderCart();
+            } else if (tab === 'orders') {
+                renderOrders();
+            }
+            
+            navLinks.classList.remove('active');
+            hamburger.classList.remove('active');
+        }
+
+        
+        function renderMenu() {
+            const container = document.getElementById('menu-sections');
+            let html = '';
+            
+            Object.entries(menuCategories).forEach(([key, category]) => {
+                html += `
+                    <div class="menu-section ${key === 'appetizers' ? 'active' : ''}" data-category="${key}">
+                        <h2 class="section-title">${category.title}</h2>
+                        <div class="category">
+                            <h3>${category.title}</h3>
+                            ${category.items.map(item => `
+                                <div class="food-item" data-item="${item.name}">
+                                    <div class="food-image">${item.icon}</div>
+                                    <div class="food-details">
+                                        <h4>${item.name}</h4>
+                                        <p style="color: #64748b; margin-bottom: 0.5rem;">Authentic Indian flavors</p>
+                                    </div>
+                                    <div class="food-price">₹${item.price}</div>
+                                    <div class="cart-controls">
+                                        <button class="qty-btn" onclick="decreaseQty('${item.name}')">-</button>
+                                        <span class="qty-display" id="qty-${item.name.replace(/\s+/g, '-')}">0</span>
+                                        <button class="qty-btn" onclick="increaseQty('${item.name}')">+</button>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+            updateCartDisplay();
+        }
+
+        
+        function increaseQty(itemName) {
+            const item = cart.find(item => item.name === itemName);
+            if (item) {
+                item.quantity++;
+            } else {
+                const category = Object.values(menuCategories).find(cat => 
+                    cat.items.some(i => i.name === itemName)
+                );
+                const menuItem = category.items.find(i => i.name === itemName);
+                cart.push({ name: itemName, price: menuItem.price, quantity: 1 });
+            }
+            saveCart();
+            updateCartDisplay();
+            updateOrderSummary();
+        }
+
+        function decreaseQty(itemName) {
+            const index = cart.findIndex(item => item.name === itemName);
+            if (index > -1 && cart[index].quantity > 1) {
+                cart[index].quantity--;
+            } else if (index > -1) {
+                cart.splice(index, 1);
+            }
+            saveCart();
+            updateCartDisplay();
+            updateOrderSummary();
+        }
+
+        function saveCart() {
+            localStorage.setItem('spiceHavenCart', JSON.stringify(cart));
+        }
+
+        function updateCartDisplay() {
+            cart.forEach(item => {
+                const qtyElement = document.getElementById(`qty-${item.name.replace(/\s+/g, '-')}`);
+                if (qtyElement) {
+                    qtyElement.textContent = item.quantity;
+                }
+            });
+        }
+
+        function updateOrderSummary() {
+            const summary = document.getElementById('itemsSummary');
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            
+            if (cart.length === 0) {
+                summary.innerHTML = '<p style="color: #64748b;">No items added yet</p>';
+                return;
+            }
+            
+            summary.innerHTML = cart.map(item => `
+                <div style="display: flex; justify-content: space-between; margin-bottom: 1rem; padding: 1rem; background: white; border-radius: 10px;">
+                    <span>${item.name} x${item.quantity}</span>
+                    <span>₹${(item.price * item.quantity).toLocaleString()}</span>
+                </div>
+            `).join('') + `
+                <div style="border-top: 2px solid #e2e8f0; padding-top: 1rem; margin-top: 1rem;">
+                    <div style="display: flex; justify-content: space-between; font-weight: 700; font-size: 1.2rem;">
+                        <span>Total:</span>
+                        <span>₹${total.toLocaleString()}</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderCart() {
+            const cartItems = document.getElementById('cartItems');
+            const totalElement = document.getElementById('cartTotal');
+            const checkoutBtn = document.getElementById('checkoutBtn');
+            
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<div class="no-items">Your cart is empty. Add some delicious items!</div>';
+                checkoutBtn.disabled = true;
+            } else {
+                cartItems.innerHTML = cart.map(item => `
+                    <div class="cart-item">
+                        <div style="flex: 1;">
+                            <div style="font-weight: 600; font-size: 1.1rem;">${item.name}</div>
+                            <div style="color: #64748b;">₹${item.price} x ${item.quantity}</div>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 1rem;">
+                            <button class="qty-btn" onclick="decreaseQty('${item.name}')">-</button>
+                            <span style="font-weight: 600; min-width: 30px;">${item.quantity}</span>
+                            <button class="qty-btn" onclick="increaseQty('${item.name}')">+</button>
+                            <div style="font-weight: 700; font-size: 1.2rem; color: var(--gold);">₹${(item.price * item.quantity).toLocaleString()}</div>
+                        </div>
+                    </div>
+                `).join('');
+                checkoutBtn.disabled = false;
+            }
+            
+            totalElement.textContent = `₹${total.toLocaleString()}`;
+        }
+
+        function renderOrders() {
+            const orderHistory = document.getElementById('orderHistory');
+            
+            if (orders.length === 0) {
+                orderHistory.innerHTML = '<div class="no-items">No orders yet. Place your first order!</div>';
+                return;
+            }
+            
+            orderHistory.innerHTML = orders.map(order => `
+                <div class="order-item">
+                    <div style="flex: 1;">
+                        <div style="font-weight: 600; font-size: 1.2rem; margin-bottom: 0.5rem;">Order #${order.id}</div>
+                        <div style="color: #64748b; margin-bottom: 0.5rem;">
+                            ${new Date(order.date).toLocaleDateString('en-IN')} | 
+                            Total: ₹${order.total.toLocaleString()}
+                        </div>
+                        <div style="color: #64748b;">
+                            Items: ${order.items.map(item => item.name).join(', ')}
+                        </div>
+                        <div class="status-${order.status}">${order.status.toUpperCase()}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function checkout() {
+            if (cart.length === 0) return;
+            
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const order = {
+                id: Date.now(),
+                date: new Date().toISOString(),
+                items: cart.map(item => ({ name: item.name, quantity: item.quantity, price: item.price })),
+                total: total,
+                status: 'confirmed'
+            };
+            
+            orders.unshift(order);
+            localStorage.setItem('spiceHavenOrders', JSON.stringify(orders));
+            
+            alert(`Order #${order.id} placed successfully!\nTotal: ₹${total.toLocaleString()}\nThank you for choosing Spice Haven!`);
+            
+            cart = [];
+            saveCart();
+            renderCart();
+            switchTab('orders');
+        }
+
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            renderMenu();
+            updateOrderSummary();
+        });
+    </script>
+</body>
+</html>
